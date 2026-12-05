@@ -21,7 +21,7 @@ def users():
     department_id = request.args.get("department_id", type=int)
 
     if q:
-        # INTENTIONALLY VULNERABLE: local security testing only
+        # SQL injection
         sql = (
             "SELECT * FROM users "
             f"WHERE name LIKE '%{q}%' "
