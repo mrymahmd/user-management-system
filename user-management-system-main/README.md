@@ -143,3 +143,9 @@ Promote or demote accounts from the admin dashboard (or by creating the first ad
 ## Contributors
 
 - [Richard Justice Doe](https://github.com/Richard-Justice-Doe) — author
+
+## Stored XSS & Safe Rendering Verification (Member 3)
+
+- Tested **Stored XSS** using the **Full name** field in a local environment.
+- Verified that user input is stored and rendered as escaped plain text (`Safe Rendering`) without executing scripts, relying on Jinja2 auto-escaping without `| safe` or `Markup()` on user-controlled fields.
+- Restored test data (`Administrator`) after verification.
