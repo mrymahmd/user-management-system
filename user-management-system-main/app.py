@@ -25,7 +25,7 @@ def create_app(config_object=None):
 
     from models import User  # noqa: F401
     from schema import ensure_schema
-
+    from idor_lab import idor_bp
     from admin import admin_bp
     from auth import auth_bp
     from main import main_bp
@@ -35,7 +35,7 @@ def create_app(config_object=None):
     app.register_blueprint(main_bp)
     app.register_blueprint(profile_bp)
     app.register_blueprint(admin_bp)
-
+    app.register_blueprint(idor_bp)
     with app.app_context():
         ensure_schema()
 
