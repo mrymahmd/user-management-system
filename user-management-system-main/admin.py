@@ -151,3 +151,10 @@ def delete_user(user_id):
     db.session.commit()
     flash(f"{username} permanently deleted.", "success")
     return redirect(url_for("admin.users"))
+
+
+
+@admin_bp.route("/privilege-lab")
+@login_required
+def privilege_lab():
+    return "Admin Only - Demo Report"
