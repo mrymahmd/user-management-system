@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-0">
+      {% if department %}{{ department.name }}{% else %}My department{% endif %}
+    </h1>
+    <p class="text-muted small mb-0">
+      {% if department %}
+        Everyone assigned to your department.
+      {% else %}
+        Choose a department on your profile to see colleagues here.
+      {% endif %}
+    </p>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('profile.view_profile') }}">Change department</a>
+</div>
+
+<div class="card ums-card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in members %}
+        <tr {% if user.id == current_user.id %}class="table-light"{% endif %}>
+          <td>
+            {{ user.name }}
+            {% if user.id == current_user.id %}<span class="text-muted small">(you)</span>{% endif %}
+          </td>
+          <td>{{ user.email }}</td>
+          <td>@{{ user.username }}</td>
+          <td>
+            <span class="badge {% if user.is_admin %}text-bg-dark{% else %}text-bg-secondary{% endif %}">{{ user.role }}</span>
+          </td>
+          <td>
+            {% if user.is_active %}
+              <span class="text-success">Active</span>
+            {% else %}
+              <span class="text-danger">Inactive</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">No colleagues to show yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
