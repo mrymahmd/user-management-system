@@ -20,15 +20,22 @@ def users():
     q = (request.args.get("q") or "").strip()
     department_id = request.args.get("department_id", type=int)
     query = User.query.options(joinedload(User.department))
+    #afte fixing
     if q:
-        like = f"%{q}%"
-        query = query.filter(
+        like =f"%{q}%"
+        query= query.filter(
             or_(
                 User.name.ilike(like),
                 User.email.ilike(like),
                 User.username.ilike(like),
+                
+                
             )
+            
+            
         )
+    
+    
     if department_id:
         query = query.filter(User.department_id == department_id)
     people = query.order_by(User.created_at.desc()).all()
