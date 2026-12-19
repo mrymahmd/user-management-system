@@ -1,0 +1,43 @@
+:root {
+  --ums-bg: #f4f6f9;
+  --ums-nav: #1e293b;
+  --ums-accent: #2563eb;
+}
+
+body {
+  background: var(--ums-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.ums-nav {
+  background: var(--ums-nav);
+}
+
+.ums-card {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.btn-primary {
+  background-color: var(--ums-accent);
+  border-color: var(--ums-accent);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748b;
+}
